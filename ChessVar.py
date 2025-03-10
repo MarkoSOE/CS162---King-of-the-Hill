@@ -4,6 +4,9 @@
 # Description:
 
 
+from _typeshed import OpenBinaryModeUpdating
+
+
 class ChessVar:
     """docstring for ChessVar."""
 
@@ -63,12 +66,46 @@ class ChessVar:
         return piece_being_moved
 
     def is_valid_move(self, piece, color, square_move_from, square_move_to):
-        # I think here we can take a given piece and return all valid moves
-        # lets try some recursion
-        if ord(square_move_from[0] - 96) > len(self._current_board[0]) - 1:
+        # list out string coordinates to int for use in lists
+        square_to_x = ord(square_move_to[0] - ord("a"))
+        square_from_x = ord(square_move_from[0] - ord("a"))
+        square_to_y = int(square_move_to[1] - 1)
+        square_from_y = int(square_move_from[1] - 1)
+
+        # check to see if coordinates are out of bounds
+        if square_from_x > 8 or square_from_x < 0:
             return False
-        if square_move_from[1] > len(self._current_board) - 1:
+        if square_from_y > 8 or square_from_y < 0:
             return False
+        if square_to_x > 8 or square_to_x < 0:
+            return False
+        if square_to_y > 8 or square_to_y < 0:
+            return False
+
+        # check to see if user is selecting their own piece
+        if (
+            color == "black"
+            and self._current_board[square_from_x][square_from_y].isupper()
+        ) or (
+            color == "white"
+            and self._current_board[square_from_x][square_from_y].islower()
+        ):
+            return False
+
+        # making sure piece matches what is on the square
+        if self._current_board[square_from_x][square_from_y] != piece.lower():
+            return False
+
+        # check if there's another piece of the same color in the square we're trying to move to
+        if self._current_board[square_from_x][square_from_y] != " ":
+            if (
+                color == "white"
+                and self._current_board[square_from_x][square_from_y].isupper()
+            ) or (
+                color == "black"
+                and self._current_board[square_from_x][square_from_y].isupper()
+            ):
+                return False
 
 
 class Player:
