@@ -167,17 +167,37 @@ class ChessVar:
             # 4 cases
             if square_to_x > square_from_x and square_to_y > square_from_x:
                 while square_from_x != square_to_x and square_from_y != square_to_y:
-                    """
-                    I NEED TO CHECK THIS X Y COORDINATE SHIT AND CONFIRM THE ORDER
-
-
-                    Yes, it is [y][x], not the other way around, because the first a[b][c], the b is selecting the row, while the c is selecting the column
-
-
-
-                    """
-                    if self._current_board[square_from_x][square_from_y] != " ":
+                    if self._current_board[square_from_y][square_from_x] != " ":
                         return False
+                    square_from_x += 1
+                    square_from_y += 1
+                return True
+            if square_to_x < square_from_x and square_to_y > square_from_y:
+                while square_from_x != square_to_x and square_from_y != square_to_y:
+                    if self._current_board[square_from_y][square_from_x] != " ":
+                        return False
+                    square_from_x -= 1
+                    square_from_y += 1
+                return True
+            if square_to_x < square_from_x and square_to_y < square_from_y:
+                while square_from_x != square_to_x and square_from_y != square_to_y:
+                    if self._current_board[square_from_y][square_from_x] != " ":
+                        return False
+                    square_from_x -= 1
+                    square_from_y -= 1
+                return True
+            if square_to_x > square_from_x and square_to_y < square_from_y:
+                while square_from_x != square_to_x and square_from_y != square_to_y:
+                    if self._current_board[square_from_y][square_from_x] != " ":
+                        return False
+                    square_from_x += 1
+                    square_from_y -= 1
+                return True
+
+        def valid_queen_moves(
+            self, square_from_x, square_from_y, square_to_x, square_to_y
+        ):
+            pass
 
         #
         # if piece.lower == "p":
