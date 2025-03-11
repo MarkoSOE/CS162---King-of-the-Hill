@@ -85,27 +85,104 @@ class ChessVar:
         # check to see if user is selecting their own piece
         if (
             color == "black"
-            and self._current_board[square_from_x][square_from_y].isupper()
+            and self._current_board[square_from_y][square_from_x].isupper()
         ) or (
             color == "white"
-            and self._current_board[square_from_x][square_from_y].islower()
+            and self._current_board[square_from_y][square_from_x].islower()
         ):
             return False
 
         # making sure piece matches what is on the square
-        if self._current_board[square_from_x][square_from_y] != piece.lower():
+        if self._current_board[square_from_y][square_from_x] != piece.lower():
             return False
 
         # check if there's another piece of the same color in the square we're trying to move to
-        if self._current_board[square_from_x][square_from_y] != " ":
+        if self._current_board[square_from_y][square_from_x] != " ":
             if (
                 color == "white"
-                and self._current_board[square_from_x][square_from_y].isupper()
+                and self._current_board[square_from_y][square_from_x].isupper()
             ) or (
                 color == "black"
-                and self._current_board[square_from_x][square_from_y].isupper()
+                and self._current_board[square_from_y][square_from_x].isupper()
             ):
                 return False
+
+        def pawn_possible_moves(
+            color, square_from_x, square_from_y, square_to_x, square_to_y
+        ):
+
+            possible_moves = []
+
+            if color == "white":
+                possible_moves.append([square_from_x - 1, square_from_y + 1])
+                possible_moves.append([square_from_x, square_from_y + 1])
+                possible_moves.append([square_from_x + 1, square_from_y + 1])
+            else:
+                possible_moves.append([square_from_x - 1, square_from_y - 1])
+                possible_moves.append([square_from_x, square_from_y - 1])
+                possible_moves.append([square_from_x + 1, square_from_y - 1])
+
+            if [square_to_x, square_to_y] in possible_moves:
+                return True
+            else:
+                return False
+
+        def rook_possible_moves(
+            self, square_from_x, square_from_y, square_to_x, square_to_y
+        ):
+            direction = 0
+            if square_from_x != square_to_x:
+                return False
+            if square_from_y != square_from_x:
+                return False
+            else:
+                if square_from_x == square_to_x:
+                    if square_to_y > square_from_y:
+                        direction = 1
+                    else:
+                        direction = -1
+                    for y_dir in range(
+                        square_from_y + direction, square_to_y, direction
+                    ):
+                        if self._current_board[y_dir][square_from_x] != " ":
+                            return False
+                else:
+                    if square_to_x > square_from_x:
+                        direction = 1
+                    else:
+                        direction = -1
+                    for x_dir in range(
+                        square_from_x + direction, square_to_x, direction
+                    ):
+                        if self._current_board[square_from_y][x_dir] != " ":
+                            return False
+
+                return True
+
+        def bishop_possible_moves(
+            self, square_from_x, square_from_y, square_to_x, square_to_y
+        ):
+            if abs(square_from_y - square_to_y) != abs(square_from_x - square_to_x):
+                return False
+            # 4 cases
+            if square_to_x > square_from_x and square_to_y > square_from_x:
+                while square_from_x != square_to_x and square_from_y != square_to_y:
+                    """
+                    I NEED TO CHECK THIS X Y COORDINATE SHIT AND CONFIRM THE ORDER
+
+
+                    Yes, it is [y][x], not the other way around, because the first a[b][c], the b is selecting the row, while the c is selecting the column
+
+
+
+                    """
+                    if self._current_board[square_from_x][square_from_y] != " ":
+                        return False
+
+        #
+        # if piece.lower == "p":
+        #     pawn_possible_moves(color, square_from_x, square_from_y)
+        # elif piece.lower == ""
 
 
 class Player:
