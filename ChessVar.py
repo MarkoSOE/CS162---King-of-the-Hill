@@ -4,9 +4,6 @@
 # Description:
 
 
-from _typeshed import OpenBinaryModeUpdating
-
-
 class ChessVar:
     """docstring for ChessVar."""
 
@@ -35,37 +32,56 @@ class ChessVar:
         return self._current_board
 
     def make_move(self, square_moved_from, square_moved_to):
+
+        square_to_x = ord(square_moved_to[0] - ord("a"))
+        square_from_x = ord(square_moved_from[0] - ord("a"))
+        square_to_y = int(square_moved_to[1] - 1)
+        square_from_y = int(square_moved_from[1] - 1)
+
         # find what piece is being moved
         piece_being_moved = ""
         listvalue = []
-        if "1" in square_moved_from:
+
+        # looking at the y value here
+        if square_from_y == 1:
             listvalue = self._current_board[7]
-        elif "2" in square_moved_from:
-            print(self._current_board[6])
+        elif square_from_y == 2:
             listvalue = self._current_board[6]
-        elif "3" in square_moved_from:
+        elif square_from_y == 3:
             listvalue = self._current_board[5]
-        elif "4" in square_moved_from:
+        elif square_from_y == 4:
             listvalue = self._current_board[4]
-        elif "5" in square_moved_from:
+        elif square_from_y == 5:
             listvalue = self._current_board[3]
-        elif "6" in square_moved_from:
+        elif square_from_y == 6:
             listvalue = self._current_board[2]
-        elif "7" in square_moved_from:
+        elif square_from_y == 7:
             listvalue = self._current_board[1]
-        elif "8" in square_moved_from:
+        elif square_from_y == 8:
             listvalue = self._current_board[0]
 
-        piece_being_moved = listvalue[ord(square_moved_from[0]) - 96]
+        piece_being_moved = listvalue[square_from_x]
 
-        if piece_being_moved.isupper():
-            self._whose_turn = 0
-        else:
-            self._whose_turn = 1
+        if (
+            self._whose_turn == 0
+            and piece_being_moved.isupper()
+            or self._whose_turn == 1
+            and piece_being_moved.islower()
+        ):
+            return False
 
-        return piece_being_moved
+        if piece_being_moved == "p":
+            if self.is_valid_move("p", "black", square_moved_from, square_moved_to):
+                self._current_board[square_to_y][square_to_x] = piece_being_moved
+                self._current_board[square_from_y][square_from_x] = " "
+            if self.is_valid_move("P", "white", square_moved_from, square_moved_to):
+                self._current_board[square_to_y][square_to_x] = piece_being_moved
+                self._current_board[square_from_y][square_from_x] = " "
+
+        return True
 
     def is_valid_move(self, piece, color, square_move_from, square_move_to):
+
         # list out string coordinates to int for use in lists
         square_to_x = ord(square_move_to[0] - ord("a"))
         square_from_x = ord(square_move_from[0] - ord("a"))
@@ -83,6 +99,11 @@ class ChessVar:
             return False
 
         # check to see if user is selecting their own piece
+        """
+        I THINK WE ALREADY DO THIS ABOVE IN THE MAKE_MOVE METHOD 
+
+        DOUBLE CHECK LATER 
+        """
         if (
             color == "black"
             and self._current_board[square_from_y][square_from_x].isupper()
@@ -194,15 +215,31 @@ class ChessVar:
                     square_from_y -= 1
                 return True
 
-        def valid_queen_moves(
+        def queen_possible_moves(
             self, square_from_x, square_from_y, square_to_x, square_to_y
         ):
-            pass
+            if self._bishop_possible_moves(
+                self, square_from_x, square_from_y, square_to_x, square_to_y
+            ) or self._rook_possible_moves(
+                self, square_from_x, square_from_y, square_to_x, square_to_y
+            ):
+                return True
+            else:
+                return False
 
-        #
-        # if piece.lower == "p":
-        #     pawn_possible_moves(color, square_from_x, square_from_y)
-        # elif piece.lower == ""
+        def king_possible_moves(
+            self, square_from_x, square_from_y, square_to_x, square_to_y
+        ):
+            list_of_possible_moves = []
+
+            for i in range(square_from_x - 1, square_from_x + 1, 1):
+                for j in range(square_from_y - 1, square_from_y + 1, 1):
+                    list_of_possible_moves.append([i, j])
+
+            if [square_to_x, square_to_y] in list_of_possible_moves:
+                return True
+            else:
+                return False
 
 
 class Player:
