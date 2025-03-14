@@ -1,7 +1,7 @@
 # Author: Marko Al-Hamadani
 # GitHub username: MarkoSOE
-# Date:
-# Description:
+# Date: 13/03/2025
+# Description: Chess game
 
 
 class ChessVar:
@@ -21,6 +21,7 @@ class ChessVar:
         # Create players
         self._white_player = Player("white")
         self._black_player = Player("black")
+        self._winning_squares = [[3, 4], [4, 4], [3, 5], [4, 5]]
 
         # 0 for white, 1 for black
         self._whose_turn = 0
@@ -29,10 +30,10 @@ class ChessVar:
         return ""
 
     def get_board(self):
-        current_board = self._current_board
-        for line in current_board:
-            print(*line)
-        # return self._current_board
+        # current_board = self._current_board
+        # for line in current_board:
+        #     print(*line)
+        return self._current_board
 
     def make_move(self, square_moved_from, square_moved_to):
 
@@ -41,31 +42,48 @@ class ChessVar:
         square_to_y = 8 - int(square_moved_to[1])
         square_from_y = 8 - int(square_moved_from[1])
 
-        print(
-            f"the coordinates are from {square_from_x},{square_from_y} to {square_to_x},{square_to_y}"
-        )
+        # print(
+        #     f"the coordinates are from {square_from_x},{square_from_y} to {square_to_x},{square_to_y}"
+        # )
 
         piece_being_moved = self._current_board[square_from_y][square_from_x]
-        print(f"Piece being moved: {piece_being_moved}")
+        # print(f"Piece being moved: {piece_being_moved}")
 
         piece_color = "black" if piece_being_moved.islower() else "white"
-        print(f"Piece color: {piece_color}")
+        # print(f"Piece color: {piece_color}")
 
-        if (
-            self._whose_turn == 0
-            and piece_being_moved.islower()
-            or self._whose_turn == 1
-            and piece_being_moved.isupper()
-        ):
-            print(f"trying to move a piece that's not your own")
+        if self._whose_turn == 0 and piece_being_moved.islower():
+            # print(f"trying to move a piece that's not your own")
+            return False
+        elif self._whose_turn == 1 and piece_being_moved.isupper():
+            # print(f"trying to move a piece that's not your own")
             return False
 
         if self.is_valid_move(
             piece_being_moved, piece_color, square_moved_from, square_moved_to
         ):
-            print("move has been determined to be valid")
+            # print("move has been determined to be valid")
             self._current_board[square_to_y][square_to_x] = piece_being_moved
             self._current_board[square_from_y][square_from_x] = " "
+
+            # Checking win condition of king capture
+            if (
+                self._current_board[square_to_y][square_to_x] == "k"
+                and self._whose_turn == 0
+            ):
+                print(
+                    "CONGRATULATIONS! White king has captured Black king. White has won"
+                )
+                return True
+
+            elif (
+                self._current_board[square_to_y][square_to_x] == "K"
+                and self._whose_turn == 1
+            ):
+                print(
+                    "CONGRATULATIONS! Black king has captured White king. Black has won"
+                )
+                return True
 
             self._whose_turn = 1 - self._whose_turn
             return True
@@ -82,23 +100,23 @@ class ChessVar:
 
         # check to see if coordinates are out of bounds
         if square_from_x > 8 or square_from_x < 0:
-            print(f"out of bounds")
+            # print(f"out of bounds")
             return False
         if square_from_y > 8 or square_from_y < 0:
-            print(f"out of bounds")
+            # print(f"out of bounds")
             return False
         if square_to_x > 8 or square_to_x < 0:
-            print(f"out of bounds")
+            # print(f"out of bounds")
             return False
         if square_to_y > 8 or square_to_y < 0:
-            print(f"out of bounds")
+            # print(f"out of bounds")
             return False
 
         # making sure piece matches what is on the square
         if self._current_board[square_from_y][square_from_x].upper() != piece.upper():
-            print(
-                f"piece {piece.lower()} is not what is on the square. I am reading that {self._current_board[square_from_y][square_from_x]} is there"
-            )
+            # print(
+            #     f"piece {piece.lower()} is not what is on the square. I am reading that {self._current_board[square_from_y][square_from_x]} is there"
+            # )
             return False
 
         # check if there's another piece of the same color in the square we're trying to move to
@@ -110,14 +128,18 @@ class ChessVar:
                 color == "black"
                 and self._current_board[square_from_y][square_from_x].isupper()
             ):
-                print(
-                    "there's another piece of the same color in the square you're trying to move to"
-                )
+                # print(
+                #     "there's another piece of the same color in the square you're trying to move to"
+                # )
                 return False
 
         if piece.lower() == "p":
             return self.pawn_possible_moves(
                 color, square_from_x, square_from_y, square_to_x, square_to_y
+            )
+        elif piece.lower() == "n":
+            return self.knight_possible_moves(
+                square_from_x, square_from_y, square_to_x, square_to_y
             )
         elif piece.lower() == "r":
             return self.rook_possible_moves(
@@ -181,16 +203,15 @@ class ChessVar:
         if [square_to_x, square_to_y] in possible_moves:
             return True
         else:
-            print(f"move not in possible moves")
+            # print(f"move not in possible moves")
             return False
 
     def rook_possible_moves(
         self, square_from_x, square_from_y, square_to_x, square_to_y
     ):
         direction = 0
-        if square_from_x != square_to_x:
-            return False
-        if square_from_y != square_from_x:
+        if square_from_x != square_to_x and square_from_y != square_to_y:
+            # print("square from x does not equal square to x")
             return False
         else:
             if square_from_x == square_to_x:
@@ -212,39 +233,68 @@ class ChessVar:
 
             return True
 
+    def knight_possible_moves(
+        self, square_from_x, square_from_y, square_to_x, square_to_y
+    ):
+        possible_moves = []
+
+        possible_moves.append([square_from_x - 2, square_from_y - 1])
+        possible_moves.append([square_from_x - 2, square_from_y + 1])
+
+        possible_moves.append([square_from_x - 1, square_from_y - 2])
+        possible_moves.append([square_from_x - 1, square_from_y + 2])
+
+        possible_moves.append([square_from_x + 1, square_from_y - 2])
+        possible_moves.append([square_from_x + 1, square_from_y + 2])
+
+        possible_moves.append([square_from_x + 2, square_from_y - 1])
+        possible_moves.append([square_from_x + 2, square_from_y + 1])
+
+        if [square_to_x, square_to_y] in possible_moves:
+            return True
+        else:
+            return False
+
     def bishop_possible_moves(
         self, square_from_x, square_from_y, square_to_x, square_to_y
     ):
         if abs(square_from_y - square_to_y) != abs(square_from_x - square_to_x):
+            # print("abs dont equal")
             return False
+
         # 4 cases
-        if square_to_x > square_from_x and square_to_y > square_from_x:
+        # C1 top right: e.g. f4 - f5
+        if square_to_x > square_from_x and square_from_y > square_to_y:
             while square_from_x != square_to_x and square_from_y != square_to_y:
-                if self._current_board[square_from_y][square_from_x] != " ":
+                if self._current_board[square_from_y - 1][square_from_x + 1] != " ":
                     return False
                 square_from_x += 1
-                square_from_y += 1
+                square_from_y -= 1
             return True
-        if square_to_x < square_from_x and square_to_y > square_from_y:
+        # C2 bottom left
+        elif square_to_x < square_from_x and square_to_y > square_from_y:
             while square_from_x != square_to_x and square_from_y != square_to_y:
-                if self._current_board[square_from_y][square_from_x] != " ":
+                if self._current_board[square_from_y + 1][square_from_x - 1] != " ":
                     return False
                 square_from_x -= 1
                 square_from_y += 1
             return True
-        if square_to_x < square_from_x and square_to_y < square_from_y:
+        # C3 Top Left
+        elif square_to_x < square_from_x and square_from_y > square_to_y:
             while square_from_x != square_to_x and square_from_y != square_to_y:
-                if self._current_board[square_from_y][square_from_x] != " ":
+                if self._current_board[square_from_y - 1][square_from_x - 1] != " ":
                     return False
                 square_from_x -= 1
                 square_from_y -= 1
             return True
-        if square_to_x > square_from_x and square_to_y < square_from_y:
+        # C4 bottom right
+        elif square_to_x > square_from_x and square_from_y < square_to_y:
+            print("case 4 ")
             while square_from_x != square_to_x and square_from_y != square_to_y:
-                if self._current_board[square_from_y][square_from_x] != " ":
+                if self._current_board[square_from_y + 1][square_from_x + 1] != " ":
                     return False
                 square_from_x += 1
-                square_from_y -= 1
+                square_from_y += 1
             return True
 
     def queen_possible_moves(
@@ -264,13 +314,28 @@ class ChessVar:
     ):
         list_of_possible_moves = []
 
-        for i in range(square_from_x - 1, square_from_x + 1, 1):
-            for j in range(square_from_y - 1, square_from_y + 1, 1):
+        for i in range(square_from_x - 1, square_from_x + 2, 1):
+            for j in range(square_from_y - 1, square_from_y + 2, 1):
+                print(f"{i}, {j}")
                 list_of_possible_moves.append([i, j])
 
+        # Checking win condition of moving to a winning square
+        if [square_to_x, square_to_y] in self._winning_squares and [
+            square_to_x,
+            square_to_y,
+        ] in list_of_possible_moves:
+            # White won
+            if self._whose_turn == 0:
+                # print("CONGRATULATIONS! White has won the game")
+                return True
+            # Black won
+            elif self._whose_turn == 1:
+                # print("CONGRATULATIONS! Black has won the game")
+                return True
         if [square_to_x, square_to_y] in list_of_possible_moves:
             return True
         else:
+            # print("move not in list of moves ")
             return False
 
 
@@ -289,12 +354,9 @@ class ChessPiece:
         self._piece_type = piece_type
 
 
-game = ChessVar()
-print(game.make_move("d2", "d4"))
-print(game.get_board())
-print(game.make_move("d7", "d5"))
-print(game.get_board())
-print(game.make_move("c2", "c4"))
-print(game.get_board())
-print(game.make_move("d5", "c4"))
-print(game.get_board())
+# game = ChessVar()
+# print(game.make_move("d2", "d3"))
+# print(game.get_board())
+#
+# print(game.make_move("f8", "h6"))
+# print(game.get_board())
