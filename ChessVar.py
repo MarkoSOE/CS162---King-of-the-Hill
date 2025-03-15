@@ -303,42 +303,59 @@ class ChessVar:
         if abs(square_from_y - square_to_y) != abs(square_from_x - square_to_x):
             print("abs dont equal")
             return False
+        for x in range(square_from_x, square_to_x):
+            for y in range(square_from_y, square_to_y):
+                if x == y:
+                    if self._current_board[y][x] != " ":
+                        return False
+                    print(f"testing {x}, {y}")
+        return True
 
-        # 4 cases
-        # C1 top right: e.g. f4 - f5
-        if square_to_x > square_from_x and square_from_y > square_to_y:
-            while square_from_x != square_to_x and square_from_y != square_to_y:
-                if self._current_board[square_from_y - 1][square_from_x + 1] != " ":
-                    print("looped, found not possible")
-                    return False
-                square_from_x += 1
-                square_from_y -= 1
-            return True
-        # C2 bottom left
-        elif square_to_x < square_from_x and square_to_y > square_from_y:
-            while square_from_x != square_to_x and square_from_y != square_to_y:
-                if self._current_board[square_from_y + 1][square_from_x - 1] != " ":
-                    return False
-                square_from_x -= 1
-                square_from_y += 1
-            return True
-        # C3 Top Left
-        elif square_to_x < square_from_x and square_from_y > square_to_y:
-            while square_from_x != square_to_x and square_from_y != square_to_y:
-                if self._current_board[square_from_y - 1][square_from_x - 1] != " ":
-                    return False
-                square_from_x -= 1
-                square_from_y -= 1
-            return True
-        # C4 bottom right
-        elif square_to_x > square_from_x and square_from_y < square_to_y:
-            print("case 4 ")
-            while square_from_x != square_to_x and square_from_y != square_to_y:
-                if self._current_board[square_from_y + 1][square_from_x + 1] != " ":
-                    return False
-                square_from_x += 1
-                square_from_y += 1
-            return True
+        # # 4 cases- maybe we check every square before the move to
+        # # C1 top right: e.g. f4 - f5
+        # if square_to_x > square_from_x and square_from_y > square_to_y:
+        #     # temp_loop_y = square_from_y - 1
+        #     # temp_loop_x = square_from_x + 1
+        #     # while square_from_x != square_to_x and square_from_y != square_to_y:
+        #     #     if self._current_board[temp_loop_y][temp_loop_x] != " ":
+        #     #         print("looped, found not possible")
+        #     #         return False
+        #     #     print(f"testing {square_from_x}, {square_from_y}")
+        #     #     square_from_x += 1
+        #     #     square_from_y -= 1
+        #     # return True
+        #     for x in range(square_from_x, square_to_x):
+        #         for y in range(square_from_y, square_to_y):
+        #             if x == y:
+        #                 if self._current_board[y][x] != " ":
+        #                     return False
+        #                 print(f"testing {x}, {y}")
+        #     return True
+        # # C2 bottom left
+        # elif square_to_x < square_from_x and square_to_y > square_from_y:
+        #     while square_from_x != square_to_x and square_from_y != square_to_y:
+        #         if self._current_board[square_from_y + 1][square_from_x - 1] != " ":
+        #             return False
+        #         square_from_x -= 1
+        #         square_from_y += 1
+        #     return True
+        # # C3 Top Left
+        # elif square_to_x < square_from_x and square_from_y > square_to_y:
+        #     while square_from_x != square_to_x and square_from_y != square_to_y:
+        #         if self._current_board[square_from_y - 1][square_from_x - 1] != " ":
+        #             return False
+        #         square_from_x -= 1
+        #         square_from_y -= 1
+        #     return True
+        # # C4 bottom right
+        # elif square_to_x > square_from_x and square_from_y < square_to_y:
+        #     print("case 4 ")
+        #     while square_from_x != square_to_x and square_from_y != square_to_y:
+        #         if self._current_board[square_from_y + 1][square_from_x + 1] != " ":
+        #             return False
+        #         square_from_x += 1
+        #         square_from_y += 1
+        #     return True
 
     def queen_possible_moves(
         self, square_from_x, square_from_y, square_to_x, square_to_y
@@ -403,4 +420,22 @@ class Player:
 # print(game.make_move("e7", "e5"))
 # print(game.get_board())
 # print(game.make_move("c1", "a3"))
+# print(game.get_board())
+# print(game.make_move("c1", "h6"))
+# print(game.get_board())
+# print(game.make_move("f8", "c5"))
+# print(game.get_board())
+# print(game.make_move("d4", "c5"))
+# print(game.get_board())
+# print(game.make_move("b7", "b5"))
+# print(game.get_board())
+# print(game.make_move("d2", "d4"))
+# print(game.get_board())
+# print(game.make_move("h7", "h6"))
+# print(game.get_board())
+# print(game.make_move("c1", "h6"))
+# print(game.get_board())
+# print(game.make_move("a7", "a5"))
+# print(game.get_board())
+# print(game.make_move("h6", "f4"))
 # print(game.get_board())
