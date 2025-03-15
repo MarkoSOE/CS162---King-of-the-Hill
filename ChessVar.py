@@ -101,6 +101,7 @@ class ChessVar:
             self._whose_turn = 1 - self._whose_turn
             return True
         else:
+            print("move has been determined to be invalid")
             return False
 
     def is_valid_move(self, piece, color, square_move_from, square_move_to):
@@ -171,6 +172,7 @@ class ChessVar:
                 square_from_x, square_from_y, square_to_x, square_to_y
             )
         else:
+            print("Move has been determined to be invalid")
             return False
 
     def pawn_possible_moves(
@@ -299,7 +301,7 @@ class ChessVar:
         self, square_from_x, square_from_y, square_to_x, square_to_y
     ):
         if abs(square_from_y - square_to_y) != abs(square_from_x - square_to_x):
-            # print("abs dont equal")
+            print("abs dont equal")
             return False
 
         # 4 cases
@@ -307,6 +309,7 @@ class ChessVar:
         if square_to_x > square_from_x and square_from_y > square_to_y:
             while square_from_x != square_to_x and square_from_y != square_to_y:
                 if self._current_board[square_from_y - 1][square_from_x + 1] != " ":
+                    print("looped, found not possible")
                     return False
                 square_from_x += 1
                 square_from_y -= 1
@@ -387,17 +390,17 @@ class Player:
         return self._color
 
 
-class ChessPiece:
-    def __init__(self, current_position, piece_color, piece_type):
-        self._current_position = current_position
-        self._piece_color = piece_color
-        self._piece_type = piece_type
-
-
+# class ChessPiece:
+#     def __init__(self, current_position, piece_color, piece_type):
+#         self._current_position = current_position
+#         self._piece_color = piece_color
+#         self._piece_type = piece_type
+#
+#
 # game = ChessVar()
 # print(game.make_move("d2", "d4"))
 # print(game.get_board())
 # print(game.make_move("e7", "e5"))
 # print(game.get_board())
-# print(game.make_move("c1", "h4"))
+# print(game.make_move("c1", "a3"))
 # print(game.get_board())
