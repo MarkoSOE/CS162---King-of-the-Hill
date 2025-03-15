@@ -419,9 +419,11 @@ class ChessVar:
         ] in list_of_possible_moves:
             if self._whose_turn == 0:
                 print("CONGRATULATIONS! White has won the game")
+                self.set_game_state("WHITE_WON")
                 return True
             elif self._whose_turn == 1:
                 print("CONGRATULATIONS! Black has won the game")
+                self.set_game_state("BLACK_WON")
                 return True
         if [square_to_x, square_to_y] in list_of_possible_moves:
             return True
