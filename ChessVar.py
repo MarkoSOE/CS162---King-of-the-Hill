@@ -46,6 +46,8 @@ class ChessVar:
 
     def make_move(self, square_moved_from, square_moved_to):
 
+        print(f"For debugging: move is - {square_moved_from},{square_moved_to}")
+
         square_to_x = ord(square_moved_to[0]) - ord("a")
         square_from_x = ord(square_moved_from[0]) - ord("a")
         square_to_y = 8 - int(square_moved_to[1])
@@ -393,9 +395,9 @@ class ChessPiece:
 
 
 # game = ChessVar()
-# print(game.make_move("h2", "h4"))
+# print(game.make_move("d2", "d4"))
 # print(game.get_board())
-# print(game.make_move("h7", "h5"))
+# print(game.make_move("e7", "e5"))
 # print(game.get_board())
-# print(game.make_move("h1", "h4"))
+# print(game.make_move("c1", "h4"))
 # print(game.get_board())
