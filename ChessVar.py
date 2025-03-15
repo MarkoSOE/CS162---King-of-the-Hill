@@ -59,19 +59,19 @@ class ChessVar:
         print(f"Piece being moved: {piece_being_moved}")
 
         piece_color = "black" if piece_being_moved.islower() else "white"
-        # print(f"Piece color: {piece_color}")
+        print(f"Piece color: {piece_color}")
 
         if self._whose_turn == 0 and piece_being_moved.islower():
-            # print(f"trying to move a piece that's not your own")
+            print(f"trying to move a piece that's not your own")
             return False
         elif self._whose_turn == 1 and piece_being_moved.isupper():
-            # print(f"trying to move a piece that's not your own")
+            print(f"trying to move a piece that's not your own")
             return False
 
         if self.is_valid_move(
             piece_being_moved, piece_color, square_moved_from, square_moved_to
         ):
-            # print("move has been determined to be valid")
+            print("move has been determined to be valid")
             self._current_board[square_to_y][square_to_x] = piece_being_moved
             self._current_board[square_from_y][square_from_x] = " "
 
@@ -111,37 +111,37 @@ class ChessVar:
 
         # check to see if coordinates are out of bounds
         if square_from_x > 8 or square_from_x < 0:
-            # print(f"out of bounds")
+            print(f"out of bounds")
             return False
         if square_from_y > 8 or square_from_y < 0:
-            # print(f"out of bounds")
+            print(f"out of bounds")
             return False
         if square_to_x > 8 or square_to_x < 0:
-            # print(f"out of bounds")
+            print(f"out of bounds")
             return False
         if square_to_y > 8 or square_to_y < 0:
-            # print(f"out of bounds")
+            print(f"out of bounds")
             return False
 
         # making sure piece matches what is on the square
         if self._current_board[square_from_y][square_from_x].upper() != piece.upper():
-            # print(
-            #     f"piece {piece.lower()} is not what is on the square. I am reading that {self._current_board[square_from_y][square_from_x]} is there"
-            # )
+            print(
+                f"piece {piece.lower()} is not what is on the square. I am reading that {self._current_board[square_from_y][square_from_x]} is there"
+            )
             return False
 
         # check if there's another piece of the same color in the square we're trying to move to
-        if self._current_board[square_from_y][square_from_x] != " ":
+        if self._current_board[square_to_y][square_to_x] != " ":
             if (
                 color == "white"
-                and self._current_board[square_from_y][square_from_x].islower()
+                and self._current_board[square_to_y][square_to_x].isupper()
             ) or (
                 color == "black"
-                and self._current_board[square_from_y][square_from_x].isupper()
+                and self._current_board[square_to_y][square_to_x].islower()
             ):
-                # print(
-                #     "there's another piece of the same color in the square you're trying to move to"
-                # )
+                print(
+                    "there's another piece of the same color in the square you're trying to move to"
+                )
                 return False
 
         if piece.lower() == "p":
@@ -392,11 +392,10 @@ class ChessPiece:
         self._piece_type = piece_type
 
 
-#
 # game = ChessVar()
 # print(game.make_move("h2", "h4"))
 # print(game.get_board())
 # print(game.make_move("h7", "h5"))
 # print(game.get_board())
-# print(game.make_move("h4", "h5"))
+# print(game.make_move("h1", "h4"))
 # print(game.get_board())
