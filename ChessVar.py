@@ -56,7 +56,7 @@ class ChessVar:
         )
 
         piece_being_moved = self._current_board[square_from_y][square_from_x]
-        # print(f"Piece being moved: {piece_being_moved}")
+        print(f"Piece being moved: {piece_being_moved}")
 
         piece_color = "black" if piece_being_moved.islower() else "white"
         # print(f"Piece color: {piece_color}")
@@ -380,19 +380,7 @@ class ChessPiece:
 
 
 # game = ChessVar()
-# print(game.make_move("a2", "a4"))
+# print(game.make_move("b5", "b7"))
 # print(game.get_board())
-#
-# print(game.make_move("c7", "c5"))
-# print(game.get_board())
-#
-# print(game.make_move("d4", "c5"))
-# print(game.get_board())
-# print(game.make_move("b7", "b6"))
-# print(game.get_board())
-# print(game.make_move("a4", "a5"))
-# print(game.get_board())
-# print(game.make_move("e7", "e6"))
-# print(game.get_board())
-# print(game.make_move("a5", "b6"))
+# print(game.make_move("f4", "b4"))
 # print(game.get_board())
