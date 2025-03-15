@@ -39,10 +39,10 @@ class ChessVar:
         return self._game_state
 
     def get_board(self):
-        current_board = self._current_board
-        for line in current_board:
-            print(*line)
-        # return self._current_board
+        # current_board = self._current_board
+        # for line in current_board:
+        #     print(*line)
+        return self._current_board
 
     def make_move(self, square_moved_from, square_moved_to):
 
