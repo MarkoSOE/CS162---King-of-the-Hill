@@ -51,9 +51,9 @@ class ChessVar:
         square_to_y = 8 - int(square_moved_to[1])
         square_from_y = 8 - int(square_moved_from[1])
 
-        # print(
-        #     f"the coordinates are from {square_from_x},{square_from_y} to {square_to_x},{square_to_y}"
-        # )
+        print(
+            f"the coordinates are from {square_from_x},{square_from_y} to {square_to_x},{square_to_y}"
+        )
 
         piece_being_moved = self._current_board[square_from_y][square_from_x]
         # print(f"Piece being moved: {piece_being_moved}")
@@ -181,7 +181,9 @@ class ChessVar:
                 possible_moves.append([square_from_x, square_from_y - 2])
             if self._current_board[square_from_y - 1][square_from_x] == " ":
                 possible_moves.append([square_from_x, square_from_y - 1])
-            for x in range(square_from_x - 1, square_from_x + 1, 2):
+            for x in range(square_from_x - 1, square_from_x + 2, 2):
+                # print(f"checking diagonal from {square_from_x-1} to {square_from_x +1}")
+                # print(f"want to look at {square_from_y-1}")
                 if (
                     self._current_board[square_from_y - 1][x] != " "
                     and self._current_board[square_from_y - 1][x].islower()
@@ -191,18 +193,21 @@ class ChessVar:
             # looking right in front of the pawn
             if self._current_board[square_from_y - 1][square_from_x] == " ":
                 possible_moves.append([square_from_x, square_from_y - 1])
-            for x in range(square_from_x - 1, square_from_x + 1, 2):
+            for x in range(square_from_x - 1, square_from_x + 2, 2):
+                # print(f"checking diagonal from {square_from_x-1} to {square_from_x +1}")
+                # print(f"want to look at y: {square_from_y-1} x: {x}")
                 if (
                     self._current_board[square_from_y - 1][x] != " "
                     and self._current_board[square_from_y - 1][x].islower()
                 ):
+                    # print(f"we found something!")
                     possible_moves.append([x, square_from_y - 1])
         elif color == "black" and square_from_y == 1:
             if self._current_board[square_from_y + 2][square_from_x] == " ":
                 possible_moves.append([square_from_x, square_from_y + 2])
             if self._current_board[square_from_y + 1][square_from_x] == " ":
                 possible_moves.append([square_from_x, square_from_y + 1])
-            for x in range(square_from_x - 1, square_from_x + 1, 2):
+            for x in range(square_from_x - 1, square_from_x + 2, 2):
                 if (
                     self._current_board[square_from_y + 1][x] != " "
                     and self._current_board[square_from_y + 1][x].isupper()
@@ -211,7 +216,7 @@ class ChessVar:
         elif color == "black":
             if self._current_board[square_from_y + 1][square_from_x] == " ":
                 possible_moves.append([square_from_x, square_from_y + 1])
-            for x in range(square_from_x - 1, square_from_x + 1, 2):
+            for x in range(square_from_x - 1, square_from_x + 2, 2):
                 if (
                     self._current_board[square_from_y + 1][x] != " "
                     and self._current_board[square_from_y + 1][x].isupper()
@@ -219,8 +224,10 @@ class ChessVar:
                     possible_moves.append([x, square_from_y + 1])
 
         if [square_to_x, square_to_y] in possible_moves:
+            # print(f"{possible_moves}")
             return True
         else:
+            # print(f"{possible_moves}")
             # print(f"move not in possible moves")
             return False
 
@@ -373,21 +380,19 @@ class ChessPiece:
 
 
 # game = ChessVar()
-# print(game.make_move("d2", "d4"))
+# print(game.make_move("a2", "a4"))
 # print(game.get_board())
 #
 # print(game.make_move("c7", "c5"))
 # print(game.get_board())
 #
-#
 # print(game.make_move("d4", "c5"))
 # print(game.get_board())
-#
-# print(game.make_move("d7", "d6"))
+# print(game.make_move("b7", "b6"))
 # print(game.get_board())
-#
-# print(game.make_move("h2", "h3"))
+# print(game.make_move("a4", "a5"))
 # print(game.get_board())
-#
-# print(game.make_move("d6", "c5"))
+# print(game.make_move("e7", "e6"))
+# print(game.get_board())
+# print(game.make_move("a5", "b6"))
 # print(game.get_board())
